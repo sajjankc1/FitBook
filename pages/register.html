@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — FitBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body class="page-center">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="../index.html" class="logo">FitBook</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <a href="login.html" class="btn btn-outline">Sign In</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="form-main">
+    <div class="form-box" style="max-width:460px;">
+
+      <div class="form-tag">Get started free</div>
+      <div class="form-title">Create Account</div>
+      <div class="form-sub">
+        Already have an account? <a href="login.html">Sign in here</a>
+      </div>
+
+      <div class="form-card">
+
+        <!-- Progress bar -->
+        <div class="progress-bar">
+          <div class="prog-step active" id="p1"></div>
+          <div class="prog-step"        id="p2"></div>
+          <div class="prog-step"        id="p3"></div>
+        </div>
+
+        <div class="step-label" id="stepLabel">
+          <span>Step 1 of 3</span> — Personal info
+        </div>
+
+        <!-- Alerts -->
+        <div class="alert alert-error"   id="alertBox"></div>
+        <div class="alert alert-success" id="successBox"></div>
+
+        <!-- STEP 1 -->
+        <div class="step-panel active" id="step1">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="Sajjan"/>
+              <div class="err-msg" id="firstNameErr">First name is required.</div>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Kc"/>
+              <div class="err-msg" id="lastNameErr">Last name is required.</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="your@email.com"/>
+            <div class="err-msg" id="emailErr">Please enter a valid email.</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+977 98XXXXXXXX"/>
+            <div class="err-msg" id="phoneErr">Phone number is required.</div>
+          </div>
+          <button class="btn btn-accent btn-full" onclick="goStep(2)">Continue →</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-panel" id="step2">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="sajjankc"/>
+            <div class="err-msg" id="usernameErr">Username is required.</div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="password" placeholder="Create a strong password" oninput="checkStrength(this.value)"/>
+              <button type="button" class="pass-toggle" onclick="togglePass('password')">👁</button>
+            </div>
+            <div class="strength-bar">
+              <div class="strength-seg" id="s1"></div>
+              <div class="strength-seg" id="s2"></div>
+              <div class="strength-seg" id="s3"></div>
+              <div class="strength-seg" id="s4"></div>
+            </div>
+            <div class="strength-label" id="strengthLabel">Enter a password</div>
+            <div class="err-msg" id="passErr">Password must be at least 6 characters.</div>
+          </div>
+          <div class="form-group">
+            <label for="confirmPass">Confirm Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="confirmPass" placeholder="Repeat your password"/>
+              <button type="button" class="pass-toggle" onclick="togglePass('confirmPass')">👁</button>
+            </div>
+            <div class="err-msg" id="confirmErr">Passwords do not match.</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn-back" onclick="goStep(1)">← Back</button>
+            <button class="btn-next" onclick="goStep(3)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-panel" id="step3">
+          <div class="form-group">
+            <label for="goal">Fitness Goal</label>
+            <select id="goal">
+              <option value="">Select your goal</option>
+              <option>Lose weight</option>
+              <option>Build muscle</option>
+              <option>Improve flexibility</option>
+              <option>Boost cardio</option>
+              <option>General fitness</option>
+            </select>
+            <div class="err-msg" id="goalErr">Please select a fitness goal.</div>
+          </div>
+          <div class="form-group">
+            <label for="level">Experience Level</label>
+            <select id="level">
+              <option value="">Select your level</option>
+              <option>Beginner — just starting out</option>
+              <option>Intermediate — some experience</option>
+              <option>Advanced — very experienced</option>
+            </select>
+            <div class="err-msg" id="levelErr">Please select your level.</div>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob"/>
+            <div class="err-msg" id="dobErr">Please enter your date of birth.</div>
+          </div>
+          <div class="terms-row">
+            <input type="checkbox" id="terms"/>
+            <label for="terms">
+              I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+          <div class="err-msg" id="termsErr" style="margin-top:-12px;margin-bottom:14px;">
+            You must agree to continue.
+          </div>
+          <div class="btn-row">
+            <button class="btn-back" onclick="goStep(2)">← Back</button>
+            <button class="btn-next" id="submitBtn" onclick="handleRegister()">Create Account</button>
+          </div>
+        </div>
+
+        <div class="divider">or</div>
+        <div style="text-align:center;font-size:13px;color:var(--muted);">
+          Already have an account?
+          <a href="login.html" style="color:var(--accent);font-weight:600;">Sign in</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+ <script src="../js/register.js"></script>
+
+</body>
+</html>

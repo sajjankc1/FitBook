@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — FitBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="../index.html" class="logo">FitBook</a>
+    <ul class="nav-links">
+      <li><a href="classes.html">Classes</a></li>
+    </ul>
+    <button class="btn btn-outline" onclick="logout()" style="font-size:13px;padding:8px 18px;">Logout</button>
+  </nav>
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dash-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-name">
+        <p>Welcome back</p>
+        <h3 id="sidebarName">Sajjan Kc</h3>
+      </div>
+
+      <div class="sidebar-link active" onclick="showTab('overview')">
+        <span class="sidebar-icon">🏠</span> Overview
+      </div>
+      <div class="sidebar-link" onclick="showTab('bookings')">
+        <span class="sidebar-icon">📅</span> My Bookings
+      </div>
+      <div class="sidebar-link" onclick="showTab('classes')">
+        <span class="sidebar-icon">🏋️</span> Browse Classes
+      </div>
+      <div class="sidebar-link" onclick="showTab('profile')">
+        <span class="sidebar-icon">👤</span> My Profile
+      </div>
+      <div class="sidebar-link" onclick="logout()" style="margin-top:auto;color:#ff6447;">
+        <span class="sidebar-icon">🚪</span> Logout
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="dash-content">
+
+      <!-- ── OVERVIEW TAB ── -->
+      <div id="tab-overview">
+        <div class="dash-header">
+          <h1>Good Morning, Sajjan! 👋</h1>
+          <p>Here's what's happening with your fitness today.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="num" id="statUpcoming">0</div>
+            <div class="lbl">Upcoming Classes</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statAttended">0</div>
+            <div class="lbl">Classes Attended</div>
+          </div>
+          <div class="stat-card">
+            <div class="num" id="statCancelled">0</div>
+            <div class="lbl">This Week</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">5★</div>
+            <div class="lbl">Your Rating</div>
+          </div>
+        </div>
+
+        <div id="overviewBookings"></div>
+        <div class="card">
+          <div class="card-title">
+            Upcoming Bookings
+            <a href="#" onclick="showTab('classes')" style="font-size:12px;color:var(--accent);font-weight:500;">+ Book New</a>
+          </div>
+
+          <div class="booking-item">
+            <div>
+              <div class="booking-name">🧘 Yoga</div>
+              <div class="booking-time">Monday, 7:00 AM — Trainer: Ramesh Sharma</div>
+            </div>
+            <span class="badge badge-green">Confirmed</span>
+          </div>
+
+          <div class="booking-item">
+            <div>
+              <div class="booking-name">💃 Zumba</div>
+              <div class="booking-time">Wednesday, 5:00 PM — Trainer: Sita Rai</div>
+            </div>
+            <span class="badge badge-green">Confirmed</span>
+          </div>
+
+          <div class="booking-item">
+            <div>
+              <div class="booking-name">🏋️ Strength Training</div>
+              <div class="booking-time">Friday, 6:00 AM — Trainer: Bikash Thapa</div>
+            </div>
+            <span class="badge badge-yellow">Pending</span>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-title">Quick Actions</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="showTab('classes')">📅 Book a Class</button>
+            <button class="btn btn-outline" onclick="showTab('bookings')">📋 View Bookings</button>
+            <button class="btn btn-outline" onclick="showTab('profile')">👤 Edit Profile</button>
+          </div>
+        </div>
+      </div>
+
+     <!-- ── BOOKINGS TAB ── -->
+      <div id="tab-bookings" style="display:none;">
+        <div class="dash-header">
+          <h1>My Bookings</h1>
+          <p>Manage all your class bookings here.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">All Bookings</div>
+          <div id="bookingsList"></div>
+        </div>
+      </div>
+
+      <!-- ── CLASSES TAB ── -->
+      <div id="tab-classes" style="display:none;">
+        <div class="dash-header">
+          <h1>Browse Classes</h1>
+          <p>Pick a class and book your spot instantly.</p>
+        </div>
+
+        <div class="classes-grid" id="classesGrid">
+          <div class="class-card">
+            <div class="class-icon">🧘</div>
+            <div class="class-name">Yoga</div>
+            <div class="class-desc">Improve flexibility and mental clarity with guided yoga sessions.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag beginner">Beginner</span>
+              <span class="meta-tag">60 min</span>
+              <span class="meta-tag">Mon / Wed</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Yoga')">Book Now</button>
+          </div>
+
+          <div class="class-card">
+            <div class="class-icon">💃</div>
+            <div class="class-name">Zumba</div>
+            <div class="class-desc">High energy dance workout that burns calories while having fun.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag intermediate">Intermediate</span>
+              <span class="meta-tag">45 min</span>
+              <span class="meta-tag">Tue / Thu</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Zumba')">Book Now</button>
+          </div>
+
+          <div class="class-card">
+            <div class="class-icon">🏋️</div>
+            <div class="class-name">Strength Training</div>
+            <div class="class-desc">Build muscle and increase strength with structured weight training.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag advanced">Advanced</span>
+              <span class="meta-tag">75 min</span>
+              <span class="meta-tag">Mon / Fri</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Strength Training')">Book Now</button>
+          </div>
+
+          <div class="class-card">
+            <div class="class-icon">🏃</div>
+            <div class="class-name">Aerobics</div>
+            <div class="class-desc">Boost cardiovascular health with energetic aerobic exercises.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag beginner">Beginner</span>
+              <span class="meta-tag">50 min</span>
+              <span class="meta-tag">Wed / Sat</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Aerobics')">Book Now</button>
+          </div>
+
+          <div class="class-card">
+            <div class="class-icon">🤸</div>
+            <div class="class-name">Personal Training</div>
+            <div class="class-desc">One-on-one sessions tailored to your fitness goals.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag intermediate">All Levels</span>
+              <span class="meta-tag">60 min</span>
+              <span class="meta-tag">By Appointment</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Personal Training')">Book Now</button>
+          </div>
+
+          <div class="class-card">
+            <div class="class-icon">🥊</div>
+            <div class="class-name">Boxing Fitness</div>
+            <div class="class-desc">Full body workout combining boxing techniques with cardio.</div>
+            <div class="class-meta" style="margin-bottom:16px;">
+              <span class="meta-tag advanced">Advanced</span>
+              <span class="meta-tag">60 min</span>
+              <span class="meta-tag">Tue / Fri</span>
+            </div>
+            <button class="btn btn-accent btn-full" onclick="bookClass(this, 'Boxing Fitness')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE TAB ── -->
+      <div id="tab-profile" style="display:none;">
+        <div class="dash-header">
+          <h1>My Profile</h1>
+          <p>View and update your personal information.</p>
+        </div>
+
+        <div class="card" style="max-width:500px;">
+          <div class="card-title">Personal Information</div>
+
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" value="Sajjan Kc"/>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" value="sajjan@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" value="+977 9800000000"/>
+          </div>
+          <div class="form-group">
+            <label>Fitness Goal</label>
+            <select>
+              <option selected>Build muscle</option>
+              <option>Lose weight</option>
+              <option>Improve flexibility</option>
+              <option>Boost cardio</option>
+              <option>General fitness</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Experience Level</label>
+            <select>
+              <option selected>Intermediate — some experience</option>
+              <option>Beginner — just starting out</option>
+              <option>Advanced — very experienced</option>
+            </select>
+          </div>
+
+          <div style="margin-top:8px;">
+            <button class="btn btn-accent" onclick="saveProfile()">Save Changes</button>
+          </div>
+
+          <div class="alert alert-success" id="profileSuccess" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

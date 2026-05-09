@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — FitBook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <style>
+    .admin-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .admin-table th { background:#1a1a1a; color:#888; font-size:11px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); }
+    .admin-table td { padding:12px 14px; border-bottom:1px solid #1a1a1a; color:#ccc; vertical-align:middle; }
+    .admin-table tr:hover td { background:#111; }
+    .action-btn { font-size:11px; padding:4px 12px; border-radius:4px; cursor:pointer; border:none; font-family:'DM Sans',sans-serif; font-weight:600; margin-right:4px; transition:opacity 0.2s; }
+    .action-btn:hover { opacity:0.8; }
+    .btn-edit   { background:rgba(232,255,71,0.1); color:var(--accent); border:1px solid rgba(232,255,71,0.2); }
+    .btn-delete { background:rgba(255,100,71,0.1); color:var(--danger); border:1px solid rgba(255,100,71,0.2); }
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; align-items:center; justify-content:center; }
+    .modal-overlay.show { display:flex; }
+    .modal { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:32px; width:100%; max-width:440px; }
+    .modal-title { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:1px; margin-bottom:20px; }
+    .modal-close { float:right; background:none; border:none; color:#666; font-size:20px; cursor:pointer; margin-top:-4px; }
+    .search-bar { display:flex; gap:10px; margin-bottom:20px; }
+    .search-bar input { flex:1; }
+    .report-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+    .report-card { background:#1a1a1a; border:1px solid var(--border); border-radius:10px; padding:18px; text-align:center; }
+    .report-card .big { font-family:'Bebas Neue',sans-serif; font-size:40px; color:var(--accent); line-height:1; }
+    .report-card .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="../index.html" class="logo">FitBook</a>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:13px;color:var(--muted);">Admin Panel</span>
+      <span class="badge badge-yellow" style="font-size:11px;padding:3px 10px;">ADMIN</span>
+    </div>
+    <button class="btn btn-outline" onclick="logout()" style="font-size:13px;padding:8px 18px;">Logout</button>
+  </nav>
+
+  <!-- LAYOUT -->
+  <div class="dash-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-name">
+        <p>Admin</p>
+        <h3>Saishab Bhattarai</h3>
+      </div>
+
+      <div class="sidebar-link active" onclick="showTab('overview',this)">
+        <span class="sidebar-icon">📊</span> Overview
+      </div>
+      <div class="sidebar-link" onclick="showTab('classes',this)">
+        <span class="sidebar-icon">📅</span> Manage Classes
+      </div>
+      <div class="sidebar-link" onclick="showTab('trainers',this)">
+        <span class="sidebar-icon">👨‍🏫</span> Manage Trainers
+      </div>
+      <div class="sidebar-link" onclick="showTab('members',this)">
+        <span class="sidebar-icon">👥</span> Members
+      </div>
+      <div class="sidebar-link" onclick="showTab('bookings',this)">
+        <span class="sidebar-icon">📋</span> All Bookings
+      </div>
+      <div class="sidebar-link" onclick="showTab('reports',this)">
+        <span class="sidebar-icon">📈</span> Reports
+      </div>
+      <div class="sidebar-link" onclick="logout()" style="color:#ff6447;">
+        <span class="sidebar-icon">🚪</span> Logout
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="dash-content">
+
+      <!-- OVERVIEW -->
+      <div id="tab-overview">
+        <div class="dash-header">
+          <h1>Admin Dashboard</h1>
+          <p>Welcome back! Here's an overview of your gym today.</p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-card"><div class="num">248</div><div class="lbl">Total Members</div></div>
+          <div class="stat-card"><div class="num">12</div><div class="lbl">Active Classes</div></div>
+          <div class="stat-card"><div class="num">6</div><div class="lbl">Trainers</div></div>
+          <div class="stat-card"><div class="num">47</div><div class="lbl">Bookings Today</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent Bookings</div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Class</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Sajjan Kc</td><td>Yoga</td><td>Mon, 7:00 AM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+              <tr><td>Ram Thapa</td><td>Zumba</td><td>Tue, 5:00 PM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+              <tr><td>Sita Rai</td><td>Strength Training</td><td>Wed, 6:00 AM</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+              <tr><td>Bikash Magar</td><td>Aerobics</td><td>Thu, 8:00 AM</td><td><span class="badge badge-red">Cancelled</span></td></tr>
+              <tr><td>Priya Sharma</td><td>Boxing Fitness</td><td>Fri, 6:00 PM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MANAGE CLASSES -->
+      <div id="tab-classes" style="display:none;">
+        <div class="dash-header">
+          <h1>Manage Classes</h1>
+          <p>Add, edit or remove fitness classes.</p>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <button class="btn btn-accent" onclick="openModal('classModal')">+ Add New Class</button>
+        </div>
+
+        <div class="card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Class Name</th><th>Trainer</th><th>Schedule</th><th>Capacity</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="classesTable">
+              <tr><td>🧘 Yoga</td><td>Ramesh Sharma</td><td>Mon/Wed 7:00 AM</td><td>20</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>💃 Zumba</td><td>Sita Rai</td><td>Tue/Thu 5:00 PM</td><td>25</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>🏋️ Strength Training</td><td>Bikash Thapa</td><td>Mon/Fri 6:00 AM</td><td>15</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>🏃 Aerobics</td><td>Priya Magar</td><td>Wed/Sat 8:00 AM</td><td>30</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>🥊 Boxing Fitness</td><td>Suresh KC</td><td>Tue/Fri 6:00 PM</td><td>18</td><td><span class="badge badge-yellow">Upcoming</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MANAGE TRAINERS -->
+      <div id="tab-trainers" style="display:none;">
+        <div class="dash-header">
+          <h1>Manage Trainers</h1>
+          <p>Add, edit or remove trainer profiles.</p>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <button class="btn btn-accent" onclick="openModal('trainerModal')">+ Add New Trainer</button>
+        </div>
+
+        <div class="card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Specialty</th><th>Phone</th><th>Classes</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ramesh Sharma</td><td>Yoga & Meditation</td><td>+977 9801000001</td><td>Yoga</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>Sita Rai</td><td>Dance & Zumba</td><td>+977 9801000002</td><td>Zumba</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>Bikash Thapa</td><td>Strength & Conditioning</td><td>+977 9801000003</td><td>Strength Training</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>Priya Magar</td><td>Cardio & Aerobics</td><td>+977 9801000004</td><td>Aerobics</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td>Suresh KC</td><td>Boxing & MMA</td><td>+977 9801000005</td><td>Boxing Fitness</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MEMBERS -->
+      <div id="tab-members" style="display:none;">
+        <div class="dash-header">
+          <h1>Members</h1>
+          <p>View and manage all registered gym members.</p>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search members by name or email..." oninput="searchMembers(this.value)"/>
+        </div>
+
+        <div class="card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="membersTable">
+              <tr><td>Sajjan Kc</td><td>sajjan@email.com</td><td>+977 9800000001</td><td>Jan 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+              <tr><td>Ram Thapa</td><td>ram@email.com</td><td>+977 9800000002</td><td>Jan 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+              <tr><td>Sita Rai</td><td>sita@email.com</td><td>+977 9800000003</td><td>Feb 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+              <tr><td>Bikash Magar</td><td>bikash@email.com</td><td>+977 9800000004</td><td>Feb 2026</td><td><span class="badge badge-yellow">Inactive</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+              <tr><td>Priya Sharma</td><td>priya@email.com</td><td>+977 9800000005</td><td>Mar 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ALL BOOKINGS -->
+      <div id="tab-bookings" style="display:none;">
+        <div class="dash-header">
+          <h1>All Bookings</h1>
+          <p>View and manage all class bookings.</p>
+        </div>
+
+        <div class="card">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Member</th><th>Class</th><th>Trainer</th><th>Date & Time</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>001</td><td>Sajjan Kc</td><td>Yoga</td><td>Ramesh Sharma</td><td>Mon 7:00 AM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
+              <tr><td>002</td><td>Ram Thapa</td><td>Zumba</td><td>Sita Rai</td><td>Tue 5:00 PM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
+              <tr><td>003</td><td>Sita Rai</td><td>Strength Training</td><td>Bikash Thapa</td><td>Wed 6:00 AM</td><td><span class="badge badge-yellow">Pending</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
+              <tr><td>004</td><td>Bikash Magar</td><td>Aerobics</td><td>Priya Magar</td><td>Thu 8:00 AM</td><td><span class="badge badge-red">Cancelled</span></td><td>—</td></tr>
+              <tr><td>005</td><td>Priya Sharma</td><td>Boxing Fitness</td><td>Suresh KC</td><td>Fri 6:00 PM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- REPORTS -->
+      <div id="tab-reports" style="display:none;">
+        <div class="dash-header">
+          <h1>Reports & Analytics</h1>
+          <p>Overview of gym performance and attendance.</p>
+        </div>
+
+        <div class="report-grid">
+          <div class="report-card"><div class="big">248</div><div class="lbl">Total Members</div></div>
+          <div class="report-card"><div class="big">412</div><div class="lbl">Total Bookings</div></div>
+          <div class="report-card"><div class="big">89%</div><div class="lbl">Attendance Rate</div></div>
+          <div class="report-card"><div class="big">12</div><div class="lbl">Active Classes</div></div>
+          <div class="report-card"><div class="big">6</div><div class="lbl">Trainers</div></div>
+          <div class="report-card"><div class="big">47</div><div class="lbl">Bookings Today</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Most Popular Classes</div>
+          <table class="admin-table">
+            <thead>
+              <tr><th>Class</th><th>Total Bookings</th><th>Attendance Rate</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>🧘 Yoga</td><td>98</td><td>95%</td><td><span class="badge badge-green">Most Popular</span></td></tr>
+              <tr><td>💃 Zumba</td><td>87</td><td>91%</td><td><span class="badge badge-green">Popular</span></td></tr>
+              <tr><td>🏋️ Strength Training</td><td>76</td><td>88%</td><td><span class="badge badge-green">Popular</span></td></tr>
+              <tr><td>🏃 Aerobics</td><td>65</td><td>82%</td><td><span class="badge badge-yellow">Average</span></td></tr>
+              <tr><td>🥊 Boxing Fitness</td><td>54</td><td>79%</td><td><span class="badge badge-yellow">Average</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:16px;">
+          <button class="btn btn-accent" onclick="alert('Report downloaded!')">📥 Download Report</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ADD CLASS MODAL -->
+  <div class="modal-overlay" id="classModal">
+    <div class="modal">
+      <div class="modal-title">
+        Add New Class
+        <button class="modal-close" onclick="closeModal('classModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Class Name</label>
+        <input type="text" placeholder="e.g. Yoga, Zumba"/>
+      </div>
+      <div class="form-group">
+        <label>Trainer</label>
+        <select>
+          <option>Ramesh Sharma</option>
+          <option>Sita Rai</option>
+          <option>Bikash Thapa</option>
+          <option>Priya Magar</option>
+          <option>Suresh KC</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Schedule</label>
+        <input type="text" placeholder="e.g. Mon/Wed 7:00 AM"/>
+      </div>
+      <div class="form-group">
+        <label>Capacity</label>
+        <input type="number" placeholder="e.g. 20"/>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('classModal')">Cancel</button>
+        <button class="btn btn-accent" style="flex:2;" onclick="saveClass()">Save Class</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TRAINER MODAL -->
+  <div class="modal-overlay" id="trainerModal">
+    <div class="modal">
+      <div class="modal-title">
+        Add New Trainer
+        <button class="modal-close" onclick="closeModal('trainerModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Trainer's full name"/>
+      </div>
+      <div class="form-group">
+        <label>Specialty</label>
+        <input type="text" placeholder="e.g. Yoga & Meditation"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+977 98XXXXXXXX"/>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('trainerModal')">Cancel</button>
+        <button class="btn btn-accent" style="flex:2;" onclick="saveTrainer()">Save Trainer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(tab, el) {
+      document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+      document.getElementById('tab-' + tab).style.display = 'block';
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function deleteRow(btn) {
+      if (!confirm('Are you sure?')) return;
+      btn.closest('tr').remove();
+    }
+
+    function openModal(id)  { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    function saveClass() {
+      alert('Class saved successfully!');
+      closeModal('classModal');
+    }
+
+    function saveTrainer() {
+      alert('Trainer saved successfully!');
+      closeModal('trainerModal');
+    }
+
+    function searchMembers(query) {
+      const rows = document.querySelectorAll('#membersTable tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query.toLowerCase()) ? '' : 'none';
+      });
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        window.location.href = '../index.html';
+      }
+    }
+  </script>
+
+</body>
+</html>
