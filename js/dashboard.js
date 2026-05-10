@@ -10,10 +10,19 @@ if (!token) {
   window.location.href = 'login.html';
 }
 
-// Show user name in sidebar
+// Show user name in sidebar and populate page with real user data
 document.addEventListener('DOMContentLoaded', () => {
   const nameEl = document.getElementById('sidebarName');
   if (nameEl) nameEl.textContent = user.name || 'Member';
+
+  const greeting = document.getElementById('dashGreeting');
+  if (greeting) greeting.textContent = `Welcome back, ${user.name || 'Member'}! 👋`;
+
+  const profName  = document.getElementById('profName');
+  const profEmail = document.getElementById('profEmail');
+  if (profName)  profName.value  = user.name  || '';
+  if (profEmail) profEmail.value = user.email || '';
+
   loadOverview();
   loadBookings();
   loadClasses();

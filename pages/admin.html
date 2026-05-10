@@ -47,7 +47,7 @@
     <aside class="sidebar">
       <div class="sidebar-name">
         <p>Admin</p>
-        <h3>Saishab Bhattarai</h3>
+        <h3 id="adminName">Loading...</h3>
       </div>
 
       <div class="sidebar-link active" onclick="showTab('overview',this)">
@@ -84,10 +84,10 @@
         </div>
 
         <div class="stats-row">
-          <div class="stat-card"><div class="num">248</div><div class="lbl">Total Members</div></div>
-          <div class="stat-card"><div class="num">12</div><div class="lbl">Active Classes</div></div>
-          <div class="stat-card"><div class="num">6</div><div class="lbl">Trainers</div></div>
-          <div class="stat-card"><div class="num">47</div><div class="lbl">Bookings Today</div></div>
+          <div class="stat-card"><div class="num" id="statMembers">—</div><div class="lbl">Total Members</div></div>
+          <div class="stat-card"><div class="num" id="statClasses">—</div><div class="lbl">Active Classes</div></div>
+          <div class="stat-card"><div class="num" id="statTrainers">—</div><div class="lbl">Trainers</div></div>
+          <div class="stat-card"><div class="num" id="statBookingsToday">—</div><div class="lbl">Bookings Today</div></div>
         </div>
 
         <div class="card">
@@ -97,16 +97,12 @@
               <tr>
                 <th>Member</th>
                 <th>Class</th>
-                <th>Date & Time</th>
+                <th>Schedule</th>
                 <th>Status</th>
               </tr>
             </thead>
-            <tbody>
-              <tr><td>Sajjan Kc</td><td>Yoga</td><td>Mon, 7:00 AM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
-              <tr><td>Ram Thapa</td><td>Zumba</td><td>Tue, 5:00 PM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
-              <tr><td>Sita Rai</td><td>Strength Training</td><td>Wed, 6:00 AM</td><td><span class="badge badge-yellow">Pending</span></td></tr>
-              <tr><td>Bikash Magar</td><td>Aerobics</td><td>Thu, 8:00 AM</td><td><span class="badge badge-red">Cancelled</span></td></tr>
-              <tr><td>Priya Sharma</td><td>Boxing Fitness</td><td>Fri, 6:00 PM</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+            <tbody id="overviewBookingsTable">
+              <tr><td colspan="4" style="color:var(--muted);text-align:center;padding:20px;">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -116,7 +112,7 @@
       <div id="tab-classes" style="display:none;">
         <div class="dash-header">
           <h1>Manage Classes</h1>
-          <p>Add, edit or remove fitness classes.</p>
+          <p>Add or remove fitness classes.</p>
         </div>
 
         <div style="margin-bottom:20px;">
@@ -129,11 +125,7 @@
               <tr><th>Class Name</th><th>Trainer</th><th>Schedule</th><th>Capacity</th><th>Status</th><th>Actions</th></tr>
             </thead>
             <tbody id="classesTable">
-              <tr><td>🧘 Yoga</td><td>Ramesh Sharma</td><td>Mon/Wed 7:00 AM</td><td>20</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>💃 Zumba</td><td>Sita Rai</td><td>Tue/Thu 5:00 PM</td><td>25</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>🏋️ Strength Training</td><td>Bikash Thapa</td><td>Mon/Fri 6:00 AM</td><td>15</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>🏃 Aerobics</td><td>Priya Magar</td><td>Wed/Sat 8:00 AM</td><td>30</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>🥊 Boxing Fitness</td><td>Suresh KC</td><td>Tue/Fri 6:00 PM</td><td>18</td><td><span class="badge badge-yellow">Upcoming</span></td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+              <tr><td colspan="6" style="color:var(--muted);text-align:center;padding:20px;">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -143,7 +135,7 @@
       <div id="tab-trainers" style="display:none;">
         <div class="dash-header">
           <h1>Manage Trainers</h1>
-          <p>Add, edit or remove trainer profiles.</p>
+          <p>Add or remove trainer profiles.</p>
         </div>
 
         <div style="margin-bottom:20px;">
@@ -155,12 +147,8 @@
             <thead>
               <tr><th>Name</th><th>Specialty</th><th>Phone</th><th>Classes</th><th>Actions</th></tr>
             </thead>
-            <tbody>
-              <tr><td>Ramesh Sharma</td><td>Yoga & Meditation</td><td>+977 9801000001</td><td>Yoga</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>Sita Rai</td><td>Dance & Zumba</td><td>+977 9801000002</td><td>Zumba</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>Bikash Thapa</td><td>Strength & Conditioning</td><td>+977 9801000003</td><td>Strength Training</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>Priya Magar</td><td>Cardio & Aerobics</td><td>+977 9801000004</td><td>Aerobics</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
-              <tr><td>Suresh KC</td><td>Boxing & MMA</td><td>+977 9801000005</td><td>Boxing Fitness</td><td><button class="action-btn btn-edit">Edit</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Delete</button></td></tr>
+            <tbody id="trainersTable">
+              <tr><td colspan="5" style="color:var(--muted);text-align:center;padding:20px;">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -183,11 +171,7 @@
               <tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Actions</th></tr>
             </thead>
             <tbody id="membersTable">
-              <tr><td>Sajjan Kc</td><td>sajjan@email.com</td><td>+977 9800000001</td><td>Jan 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
-              <tr><td>Ram Thapa</td><td>ram@email.com</td><td>+977 9800000002</td><td>Jan 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
-              <tr><td>Sita Rai</td><td>sita@email.com</td><td>+977 9800000003</td><td>Feb 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
-              <tr><td>Bikash Magar</td><td>bikash@email.com</td><td>+977 9800000004</td><td>Feb 2026</td><td><span class="badge badge-yellow">Inactive</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
-              <tr><td>Priya Sharma</td><td>priya@email.com</td><td>+977 9800000005</td><td>Mar 2026</td><td><span class="badge badge-green">Active</span></td><td><button class="action-btn btn-edit">View</button><button class="action-btn btn-delete" onclick="deleteRow(this)">Remove</button></td></tr>
+              <tr><td colspan="6" style="color:var(--muted);text-align:center;padding:20px;">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -203,14 +187,10 @@
         <div class="card">
           <table class="admin-table">
             <thead>
-              <tr><th>#</th><th>Member</th><th>Class</th><th>Trainer</th><th>Date & Time</th><th>Status</th><th>Action</th></tr>
+              <tr><th>#</th><th>Member</th><th>Class</th><th>Trainer</th><th>Schedule</th><th>Status</th><th>Action</th></tr>
             </thead>
-            <tbody>
-              <tr><td>001</td><td>Sajjan Kc</td><td>Yoga</td><td>Ramesh Sharma</td><td>Mon 7:00 AM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
-              <tr><td>002</td><td>Ram Thapa</td><td>Zumba</td><td>Sita Rai</td><td>Tue 5:00 PM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
-              <tr><td>003</td><td>Sita Rai</td><td>Strength Training</td><td>Bikash Thapa</td><td>Wed 6:00 AM</td><td><span class="badge badge-yellow">Pending</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
-              <tr><td>004</td><td>Bikash Magar</td><td>Aerobics</td><td>Priya Magar</td><td>Thu 8:00 AM</td><td><span class="badge badge-red">Cancelled</span></td><td>—</td></tr>
-              <tr><td>005</td><td>Priya Sharma</td><td>Boxing Fitness</td><td>Suresh KC</td><td>Fri 6:00 PM</td><td><span class="badge badge-green">Confirmed</span></td><td><button class="action-btn btn-delete" onclick="deleteRow(this)">Cancel</button></td></tr>
+            <tbody id="bookingsTable">
+              <tr><td colspan="7" style="color:var(--muted);text-align:center;padding:20px;">Loading...</td></tr>
             </tbody>
           </table>
         </div>
@@ -224,32 +204,11 @@
         </div>
 
         <div class="report-grid">
-          <div class="report-card"><div class="big">248</div><div class="lbl">Total Members</div></div>
-          <div class="report-card"><div class="big">412</div><div class="lbl">Total Bookings</div></div>
-          <div class="report-card"><div class="big">89%</div><div class="lbl">Attendance Rate</div></div>
-          <div class="report-card"><div class="big">12</div><div class="lbl">Active Classes</div></div>
-          <div class="report-card"><div class="big">6</div><div class="lbl">Trainers</div></div>
-          <div class="report-card"><div class="big">47</div><div class="lbl">Bookings Today</div></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Most Popular Classes</div>
-          <table class="admin-table">
-            <thead>
-              <tr><th>Class</th><th>Total Bookings</th><th>Attendance Rate</th><th>Status</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>🧘 Yoga</td><td>98</td><td>95%</td><td><span class="badge badge-green">Most Popular</span></td></tr>
-              <tr><td>💃 Zumba</td><td>87</td><td>91%</td><td><span class="badge badge-green">Popular</span></td></tr>
-              <tr><td>🏋️ Strength Training</td><td>76</td><td>88%</td><td><span class="badge badge-green">Popular</span></td></tr>
-              <tr><td>🏃 Aerobics</td><td>65</td><td>82%</td><td><span class="badge badge-yellow">Average</span></td></tr>
-              <tr><td>🥊 Boxing Fitness</td><td>54</td><td>79%</td><td><span class="badge badge-yellow">Average</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div style="margin-top:16px;">
-          <button class="btn btn-accent" onclick="alert('Report downloaded!')">📥 Download Report</button>
+          <div class="report-card"><div class="big" id="repMembers">—</div><div class="lbl">Total Members</div></div>
+          <div class="report-card"><div class="big" id="repTotalBookings">—</div><div class="lbl">Total Bookings</div></div>
+          <div class="report-card"><div class="big" id="repClasses">—</div><div class="lbl">Active Classes</div></div>
+          <div class="report-card"><div class="big" id="repTrainers">—</div><div class="lbl">Trainers</div></div>
+          <div class="report-card"><div class="big" id="repBookingsToday">—</div><div class="lbl">Bookings Today</div></div>
         </div>
       </div>
 
@@ -265,25 +224,21 @@
       </div>
       <div class="form-group">
         <label>Class Name</label>
-        <input type="text" placeholder="e.g. Yoga, Zumba"/>
+        <input type="text" id="className" placeholder="e.g. Yoga, Zumba"/>
       </div>
       <div class="form-group">
         <label>Trainer</label>
-        <select>
-          <option>Ramesh Sharma</option>
-          <option>Sita Rai</option>
-          <option>Bikash Thapa</option>
-          <option>Priya Magar</option>
-          <option>Suresh KC</option>
+        <select id="classTrainerSelect">
+          <option value="">— Select Trainer (optional) —</option>
         </select>
       </div>
       <div class="form-group">
-        <label>Schedule</label>
-        <input type="text" placeholder="e.g. Mon/Wed 7:00 AM"/>
+        <label>Schedule (date/time)</label>
+        <input type="datetime-local" id="classSchedule"/>
       </div>
       <div class="form-group">
         <label>Capacity</label>
-        <input type="number" placeholder="e.g. 20"/>
+        <input type="number" id="classCapacity" placeholder="e.g. 20" min="1"/>
       </div>
       <div style="display:flex;gap:10px;margin-top:8px;">
         <button class="btn btn-outline" style="flex:1;" onclick="closeModal('classModal')">Cancel</button>
@@ -301,15 +256,15 @@
       </div>
       <div class="form-group">
         <label>Full Name</label>
-        <input type="text" placeholder="Trainer's full name"/>
+        <input type="text" id="trainerName" placeholder="Trainer's full name"/>
       </div>
       <div class="form-group">
         <label>Specialty</label>
-        <input type="text" placeholder="e.g. Yoga & Meditation"/>
+        <input type="text" id="trainerSpecialty" placeholder="e.g. Yoga & Meditation"/>
       </div>
       <div class="form-group">
         <label>Phone Number</label>
-        <input type="tel" placeholder="+977 98XXXXXXXX"/>
+        <input type="tel" id="trainerPhone" placeholder="+977 98XXXXXXXX"/>
       </div>
       <div style="display:flex;gap:10px;margin-top:8px;">
         <button class="btn btn-outline" style="flex:1;" onclick="closeModal('trainerModal')">Cancel</button>
@@ -318,46 +273,7 @@
     </div>
   </div>
 
-  <script>
-    function showTab(tab, el) {
-      document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
-      document.getElementById('tab-' + tab).style.display = 'block';
-      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-      if (el) el.classList.add('active');
-    }
-
-    function deleteRow(btn) {
-      if (!confirm('Are you sure?')) return;
-      btn.closest('tr').remove();
-    }
-
-    function openModal(id)  { document.getElementById(id).classList.add('show'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
-
-    function saveClass() {
-      alert('Class saved successfully!');
-      closeModal('classModal');
-    }
-
-    function saveTrainer() {
-      alert('Trainer saved successfully!');
-      closeModal('trainerModal');
-    }
-
-    function searchMembers(query) {
-      const rows = document.querySelectorAll('#membersTable tr');
-      rows.forEach(row => {
-        const text = row.textContent.toLowerCase();
-        row.style.display = text.includes(query.toLowerCase()) ? '' : 'none';
-      });
-    }
-
-    function logout() {
-      if (confirm('Are you sure you want to logout?')) {
-        window.location.href = '../index.html';
-      }
-    }
-  </script>
+  <script src="../js/admin.js"></script>
 
 </body>
 </html>
