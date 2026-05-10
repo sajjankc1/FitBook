@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadOverview();
   loadBookings();
   loadClasses();
+  loadGymStatus();
 });
 
 // ── SHOW TAB ─────────────────────────────────────────────────
@@ -221,6 +222,32 @@ function saveProfile() {
   box.textContent = '✅ Profile updated successfully!';
   box.classList.add('show');
   setTimeout(() => box.classList.remove('show'), 3000);
+}
+
+// ── GYM STATUS ────────────────────────────────────────────────
+async function loadGymStatus() {
+  try {
+    const res    = await fetch(`${API}/gym-status`);
+    const data   = await res.json();
+    const banner = document.getElementById('gymStatusBanner');
+    if (!banner) return;
+
+    if (data.status === 'open') {
+      banner.style.display    = 'flex';
+      banner.style.background = 'rgba(71,255,120,0.08)';
+      banner.style.border     = '1px solid rgba(71,255,120,0.25)';
+      banner.style.color      = '#47ff78';
+      banner.innerHTML        = '<span style="width:10px;height:10px;border-radius:50%;background:#47ff78;display:inline-block;flex-shrink:0;"></span> Gym is Open — Come train today!';
+    } else {
+      banner.style.display    = 'flex';
+      banner.style.background = 'rgba(255,100,71,0.08)';
+      banner.style.border     = '1px solid rgba(255,100,71,0.25)';
+      banner.style.color      = 'var(--danger)';
+      banner.innerHTML        = '<span style="width:10px;height:10px;border-radius:50%;background:var(--danger);display:inline-block;flex-shrink:0;"></span> Gym is Currently Closed — Check back later.';
+    }
+  } catch (err) {
+    console.error('Could not load gym status:', err);
+  }
 }
 
 // ── LOGOUT ────────────────────────────────────────────────────

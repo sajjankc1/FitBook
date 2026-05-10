@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   loadAdminTrainers();
   loadAdminMembers();
   loadAdminBookings();
+  loadGymStatus();
 });
 
 // ── STATS ─────────────────────────────────────────────────────
@@ -303,6 +304,62 @@ function searchMembers(query) {
   document.querySelectorAll('#membersTable tr').forEach(row => {
     row.style.display = row.textContent.toLowerCase().includes(query.toLowerCase()) ? '' : 'none';
   });
+}
+
+// ── GYM STATUS ────────────────────────────────────────────────
+async function loadGymStatus() {
+  try {
+    const res  = await fetch(`${API}/gym-status`);
+    const data = await res.json();
+    updateGymStatusUI(data.status);
+  } catch (err) {
+    console.error('Could not load gym status:', err);
+  }
+}
+
+function updateGymStatusUI(status) {
+  const dot  = document.getElementById('gymStatusDot');
+  const text = document.getElementById('gymStatusText');
+  const btn  = document.getElementById('gymStatusBtn');
+  if (!dot || !text || !btn) return;
+
+  if (status === 'open') {
+    dot.style.background  = '#47ff78';
+    text.textContent      = 'Open for Training';
+    btn.textContent       = 'Mark as Closed';
+    btn.style.background  = 'rgba(255,100,71,0.1)';
+    btn.style.color       = 'var(--danger)';
+    btn.style.borderColor = 'rgba(255,100,71,0.4)';
+  } else {
+    dot.style.background  = 'var(--danger)';
+    text.textContent      = 'Closed';
+    btn.textContent       = 'Mark as Open';
+    btn.style.background  = 'rgba(71,255,120,0.1)';
+    btn.style.color       = '#47ff78';
+    btn.style.borderColor = 'rgba(71,255,120,0.4)';
+  }
+}
+
+async function toggleGymStatus() {
+  const text      = document.getElementById('gymStatusText');
+  const isOpen    = text?.textContent.includes('Open');
+  const newStatus = isOpen ? 'closed' : 'open';
+
+  try {
+    const res  = await fetch(`${API}/gym-status`, {
+      method:  'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body:    JSON.stringify({ status: newStatus }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      updateGymStatusUI(newStatus);
+    } else {
+      alert('Error: ' + data.message);
+    }
+  } catch {
+    alert('Cannot connect to server.');
+  }
 }
 
 // ── LOGOUT ────────────────────────────────────────────────────

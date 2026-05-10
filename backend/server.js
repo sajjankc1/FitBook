@@ -26,9 +26,37 @@ function verifyToken(req, res, next) {
   }
 }
 
+// ── INIT: ensure gym_settings table & default status exist ──
+db.query(
+  'CREATE TABLE IF NOT EXISTS gym_settings (`key` VARCHAR(50) PRIMARY KEY, `value` VARCHAR(255) NOT NULL)',
+  () => {
+    db.query("INSERT IGNORE INTO gym_settings (`key`, `value`) VALUES ('gym_status', 'open')", () => {});
+  }
+);
+
 // ── HEALTH CHECK ────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({ message: '✅ FitBook server is running!' });
+});
+
+// ── GYM STATUS (public read, admin write) ───────────────────
+app.get('/api/gym-status', (req, res) => {
+  db.query("SELECT `value` FROM gym_settings WHERE `key` = 'gym_status'", (err, results) => {
+    if (err || results.length === 0) return res.json({ status: 'open' });
+    res.json({ status: results[0].value });
+  });
+});
+
+app.put('/api/gym-status', verifyToken, (req, res) => {
+  if (req.user.role !== 'admin') return res.status(403).json({ message: 'Admin access only' });
+  const { status } = req.body;
+  if (status !== 'open' && status !== 'closed') {
+    return res.status(400).json({ message: 'Status must be "open" or "closed"' });
+  }
+  db.query("UPDATE gym_settings SET `value` = ? WHERE `key` = 'gym_status'", [status], (err) => {
+    if (err) return res.status(500).json({ message: 'Could not update gym status' });
+    res.json({ message: `Gym is now ${status}`, status });
+  });
 });
 
 // ══════════════════════════════════════════════════════════
