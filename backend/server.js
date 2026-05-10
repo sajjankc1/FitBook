@@ -2,6 +2,7 @@ const express = require('express');
 const cors    = require('cors');
 const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
+const path    = require('path');
 const db      = require('./db');
 require('dotenv').config();
 
@@ -11,6 +12,7 @@ const PORT = process.env.PORT || 5000;
 // ── MIDDLEWARE ──────────────────────────────────────────────
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '..')));
 
 // ── HELPER: verify JWT token ────────────────────────────────
 function verifyToken(req, res, next) {
@@ -24,8 +26,8 @@ function verifyToken(req, res, next) {
   }
 }
 
-// ── TEST ROUTE ──────────────────────────────────────────────
-app.get('/', (req, res) => {
+// ── HEALTH CHECK ────────────────────────────────────────────
+app.get('/api/health', (req, res) => {
   res.json({ message: '✅ FitBook server is running!' });
 });
 
@@ -293,7 +295,45 @@ app.get('/api/members', verifyToken, (req, res) => {
   );
 });
 
+// ══════════════════════════════════════════════════════════
+// STATS ROUTE (admin only)
+// ══════════════════════════════════════════════════════════
+
+app.get('/api/stats', verifyToken, (req, res) => {
+  if (req.user.role !== 'admin') return res.status(403).json({ message: 'Admin access only' });
+
+  const run = (sql) => new Promise((resolve, reject) => {
+    db.query(sql, (err, results) => err ? reject(err) : resolve(results[0].count));
+  });
+
+  Promise.all([
+    run('SELECT COUNT(*) as count FROM users WHERE role = "member"'),
+    run('SELECT COUNT(*) as count FROM classes'),
+    run('SELECT COUNT(*) as count FROM trainers'),
+    run('SELECT COUNT(*) as count FROM bookings WHERE DATE(booked_at) = CURDATE() AND status = "booked"'),
+    run('SELECT COUNT(*) as count FROM bookings WHERE status = "booked"'),
+  ]).then(([members, classes, trainers, todayBookings, totalBookings]) => {
+    res.json({ members, classes, trainers, todayBookings, totalBookings });
+  }).catch(() => res.status(500).json({ message: 'Could not load stats' }));
+});
+
+// ADMIN: Cancel any booking
+app.put('/api/bookings/:id/cancel-admin', verifyToken, (req, res) => {
+  if (req.user.role !== 'admin') return res.status(403).json({ message: 'Admin access only' });
+
+  db.query(
+    'UPDATE bookings SET status = "cancelled" WHERE id = ?',
+    [req.params.id],
+    (err, result) => {
+      if (err) return res.status(500).json({ message: 'Could not cancel booking' });
+      if (result.affectedRows === 0) return res.status(404).json({ message: 'Booking not found' });
+      res.json({ message: '✅ Booking cancelled!' });
+    }
+  );
+});
+
 // ── START SERVER ────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`✅ FitBook server running on http://localhost:${PORT}`);
+  console.log(`   Open: http://localhost:${PORT}`);
 });
